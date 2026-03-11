@@ -1,0 +1,65 @@
+{% extends "base.html.twig" %}
+{% block body %}
+
+
+<section class="contact-area light-bg section-padding" id="contact">
+
+			<div class="container">
+				<div class="row">
+					<div class="col-xs-12 col-sm-6 col-md-4">
+						<div class="left">
+							<div class="section-title mb-30">
+								<h2 class="mb-15">GET IN TOUCH</h2>
+								<div class="horizontal-line mb-20">
+									<div class="top"></div>
+									<div class="bottom"></div>
+								</div>
+								<p>There are many variations of pssges of Lorem Ipsum available, bu in some form, by</p>
+							</div>
+							<ul class="contact-text clearfix">
+								<li>
+									<i class="zmdi zmdi-phone-in-talk"></i>
+									<h4 class="montserrat weight-regular no-margin capitalize">Phone</h4>
+									<span><a class="montserrat weight-regular" href="tel:+88-669-658-6586">+88 669 658 6586</a></span>
+								</li>
+								<li>
+									<i class="zmdi zmdi-email"></i>
+									<h4 class="montserrat weight-regular no-margin capitalize">Email</h4>
+									<span><a class="montserrat weight-regular capitalize" href="mailto:regaltheme@email.com">regaltheme@email.com</a></span>
+								</li>
+								<li>
+									<i class="zmdi zmdi-home"></i>
+									<h4 class="montserrat weight-regular capitalize no-margin">Our Location</h4>
+									<span class="montserrat weight-regular capitalize">Location Name,here.US</span>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<div class="col-xs-12 col-sm-6 col-md-8">
+						<div class="right">
+							<div class="contact-form pt-40">
+								<form class="custom-input contact_form" id="contact_form" action="contact-form.php" method="post">
+									<div class="row name-email">
+										<div class="col-xs-12 col-sm-6">
+											<input type="text" id="contact_name" name="name" placeholder="Your Name" />
+										</div>
+										<div class="col-xs-12 col-sm-6">
+											<input type="email" id="contact_email" name="email" placeholder="Your Email" />
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-xs-12">
+											<textarea class="mt-50" name="message" id="contact_message" rows="6" placeholder="Your Message"></textarea>
+											<button class="btn montserrat weight-regular uppercase mt-30" type="submit" name="submit" id="contact_submit" data-complete-text="Well done!">
+												Send Message
+											</button>
+										</div>
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+{% endblock %}
