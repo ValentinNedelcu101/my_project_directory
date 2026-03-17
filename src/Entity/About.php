@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\AboutRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: AboutRepository::class)]
@@ -13,38 +14,31 @@ class About
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 30)]
-    private ?string $label = null;
+    #[ORM\Column(length: 50)]
+    private ?string $name = null;
 
-    #[ORM\Column]
-    private ?int $value = null;
+
+
+
+
 
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getLabel(): ?string
+    public function getName(): ?string
     {
-        return $this->label;
+        return $this->name;
     }
 
-    public function setLabel(string $label): static
+    public function setName(string $name): static
     {
-        $this->label = $label;
+        $this->name = $name;
 
         return $this;
     }
 
-    public function getValue(): ?int
-    {
-        return $this->value;
-    }
 
-    public function setValue(int $value): static
-    {
-        $this->value = $value;
 
-        return $this;
-    }
 }
