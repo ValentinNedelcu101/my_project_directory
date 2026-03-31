@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Experience;
+use App\Form\CompanyType;
 use App\Repository\CompanyRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -25,16 +26,28 @@ final class CompanyController extends AbstractController
     public function addCompanyName(Request $request, EntityManagerInterface $entityManager):Response
     {
         $companyName = $request->request->get('name');
-        if(isset($companyName)){
+        // if(isset($companyName)){
             
-            $company = new Company();
-            $company->setCompanyName($companyName);
-            $entityManager->persist($company);
-            $entityManager->flush();
-        }
+        //     $company->setCompanyName($companyName);
+        //     $entityManager->persist($company);
+        //     $entityManager->flush();
+        // }
         
+            $company = new Company();
+            $form = $this->createForm(CompanyType::class, $company);
+            $form->handleRequest($request);
+            if($form->isSubmitted() && $form->isValid()){
+                $company=$form->getData();
+                $entityManager->persist($company);
+                $entityManager->flush();
+
+                $this->addFlash('success', "Company added successfully");
+            }
+
         // dd($request->request->all());
-        return $this->render('company/add.html.twig');
+        return $this->render('company/add.html.twig',[
+            'form' => $form,
+        ]);
 
     }
     #[Route('/company/exp', name:'app_exp_company')]
@@ -58,6 +71,32 @@ final class CompanyController extends AbstractController
         
         // dd($request->request->all());
         return $this->render('company/experience.html.twig');
+
+    }
+
+    #[Route('/company/create', name:'app_create_company')]
+    public function createCompany(Request $request, EntityManagerInterface $entityManager, CompanyRepository $companyRepository):Response
+    {
+        $data = $request->request->all();
+        if(!empty($data)){
+            $dateB = \DateTime::createFromFormat('d/m/Y', $data['dateBegin']);
+            $dateE = \DateTime::createFromFormat('d/m/Y', $data['dateEnd']);
+            $xp = new Experience();
+            $xp->setDateDebut($dateB);
+            $xp->setDateFin($dateE);
+            $company = new Company();
+            $company->setCompanyName($data['name']);
+            $company->addExperience($xp);
+
+            $entityManager->persist($xp);
+            $entityManager->persist($company);
+            $entityManager->flush();
+        }
+        
+        
+        
+        // dd($request->request->all());
+        return $this->render('company/create.html.twig');
 
     }
 }

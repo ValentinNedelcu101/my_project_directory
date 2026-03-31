@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+<form method="POST" action="{{ path('app_create_company')}}">
+    <div>
+        <label for="name">Company Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="dateBegin">Date begin:</label>
+        <input type="text" id="dateBegin" name="dateBegin" required>
+
+        <label for="dateEnd">Date end:</label>
+        <input type="dateEnd" id="dateEnd" name="dateEnd" required>
+
+    
+    </div>
+    <button type="submit">Submit</button>
+</form>
+
+{% endblock %}
